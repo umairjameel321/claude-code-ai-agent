@@ -1,0 +1,57 @@
+/**
+ * {{PAGE_OR_COMPONENT_NAME}} — Server Component.
+ *
+ * WHEN TO USE THIS TEMPLATE:
+ *   - Pages that fetch data (app/*/page.tsx)
+ *   - Layout sections that don't need interactivity
+ *   - Components that read from DB, file system, or APIs
+ *
+ * KEY RULE: No 'use client' here. This runs on the server ONLY.
+ *   ✅ Can: async/await, read files, call APIs, access env vars
+ *   ❌ Cannot: useState, useEffect, onClick, browser APIs
+ *
+ * HOW TO PASS DATA TO CLIENT COMPONENTS:
+ *   Serialize data as props → pass to 'use client' child components
+ *   Functions (event handlers) CANNOT be passed → use a client wrapper
+ */
+
+// ─── Imports ──────────────────────────────────────────────────────────────────
+
+import { {{LIB_FUNCTION}} } from '@/lib/{{lib-file}}';
+import { {{ClientComponent}} } from '@/components/{{ClientComponent}}';
+import type { {{DataType}} } from '@/types';
+
+// ─── Server-Side Data Fetching ────────────────────────────────────────────────
+
+async function get{{DataType}}(): Promise<{{DataType}}> {
+  // TODO: fetch data from lib/ layer
+  // Never call external APIs directly here — always go through lib/
+  return {{LIB_FUNCTION}}();
+}
+
+// ─── Page / Component ─────────────────────────────────────────────────────────
+
+export default async function {{PAGE_OR_COMPONENT_NAME}}() {
+  const data = await get{{DataType}}();
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 px-4 py-4">
+        <h1 className="text-base font-bold text-gray-900">{{PAGE_TITLE}}</h1>
+      </header>
+
+      {/* Main content */}
+      <main className="max-w-7xl mx-auto px-4 py-6">
+        {/* Pass serializable data to client components */}
+        <{{ClientComponent}} data={data} />
+      </main>
+    </div>
+  );
+}
+
+// ─── Metadata (for pages only) ────────────────────────────────────────────────
+
+// export const metadata = {
+//   title: '{{PAGE_TITLE}} — Remote IT Job Hunter',
+// };
